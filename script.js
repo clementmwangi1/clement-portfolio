@@ -104,30 +104,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==============================
-    // PROJECT BUTTON EFFECT
-    // ==============================
-
-    const projectButtons = document.querySelectorAll(".project-card button");
-
-    projectButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const oldText = button.textContent;
-
-            button.textContent = "Coming Soon...";
-            button.disabled = true;
-
-            setTimeout(function () {
-
-                button.textContent = oldText;
-                button.disabled = false;
-
-            }, 2000);
-
-        });
-
+    // THEME TOGGLE
+    const toggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    function label() {
+        toggle.textContent = root.dataset.theme === "light" ? "Dark theme" : "Light theme";
+    }
+    toggle.addEventListener("click", function () {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        label();
     });
+    label();
 
 });
