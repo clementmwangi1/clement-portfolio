@@ -818,3 +818,8 @@ text-align: center;
     nav { padding-right: 170px; }
     #themeToggle { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); }
 }
+
+/* Theme button in the top right corner on phones */
+@media (max-width: 700px) {
+    #themeToggle { position: absolute; top: 14px; right: 12px; font-size: 11px; padding: 6px 10px; }
+}
