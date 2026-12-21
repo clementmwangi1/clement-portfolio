@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CV Builder</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;max-width:640px;margin:auto;padding:20px}
+a{color:#38bdf8}label{display:block;margin:12px 0 4px;font-weight:600}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:inherit;font:inherit}
+button{background:#38bdf8;color:#020617;font-weight:700;margin-top:18px;cursor:pointer}
+</style></head><body><a href="index.html">&larr; Back to portfolio</a><h1>CV Builder</h1><p>Fill in your details and download a PDF. Your details are used only to make the file and are not saved.</p><form id="f">
+<label for="name">Full name</label><input id="name" name="name" maxlength="60" required>
+<label for="title">Professional title</label><input id="title" name="title" maxlength="80">
+<label for="email">Email</label><input id="email" name="email" maxlength="60">
+<label for="phone">Phone</label><input id="phone" name="phone" maxlength="30">
+<label for="location">Location</label><input id="location" name="location" maxlength="60">
+<label for="links">Links (GitHub, LinkedIn)</label><input id="links" name="links" maxlength="150">
+<label for="summary">Profile summary</label><textarea id="summary" name="summary" rows="4" maxlength="1500"></textarea>
+<label for="education">Education</label><textarea id="education" name="education" rows="4" maxlength="1500"></textarea>
+<label for="experience">Experience</label><textarea id="experience" name="experience" rows="4" maxlength="1500"></textarea>
+<label for="projects">Projects</label><textarea id="projects" name="projects" rows="4" maxlength="1500"></textarea>
+<label for="skills">Skills (one per line)</label><textarea id="skills" name="skills" rows="4" maxlength="600"></textarea>
+<label for="layout">Layout</label><select id="layout" name="layout"><option value="classic">Classic</option><option value="sidebar">Sidebar</option><option value="modern">Modern header</option></select>
+<label for="pic">CV photo (optional)</label><input id="pic" type="file" accept="image/*">
+<button>Download my CV</button><p id="msg" role="status"></p></form>
+<script>
+const form=document.getElementById("f"),msg=document.getElementById("msg");
+async function photo(file){
+  const img=await createImageBitmap(file),c=document.createElement("canvas");
+  c.width=400;c.height=500;
+  const s=Math.max(400/img.width,500/img.height),w=img.width*s,h=img.height*s;
+  c.getContext("2d").drawImage(img,(400-w)/2,(500-h)/2,w,h);
+  return c.toDataURL("image/jpeg",0.85);
+}
+form.addEventListener("submit",async e=>{
+  e.preventDefault();msg.textContent="Creating your CV…";
+  try{
+    const data=Object.fromEntries(new FormData(form)),file=document.getElementById("pic").files[0];
+    if(file)data.photo=await photo(file);
+    const res=await fetch("/api/cv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(!res.ok)throw new Error(await res.text());
+    const a=document.createElement("a");a.href=URL.createObjectURL(await res.blob());a.download="cv.pdf";a.click();
+    msg.textContent="Done. Check your downloads.";
+  }catch(err){msg.textContent="Failed: "+err.message;}
+});
+</script></body></html>
