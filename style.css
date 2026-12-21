@@ -801,3 +801,14 @@ text-align: center;
 .project-card .btn { align-self: flex-start; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Wide laptop and desktop screens */
+@media (min-width: 1200px) {
+    nav, .hero, .projects-grid, .section:not(.dark-section) { max-width: 1440px; }
+    .hero { min-height: calc(100vh - 76px); padding-top: 40px; padding-bottom: 40px; }
+    .hero-content { max-width: 800px; }
+    .hero h1 { font-size: clamp(60px, 4.5vw, 80px); }
+    .hero-description { font-size: 20px; }
+    .hero-image { flex-basis: 440px; }
+    .image-circle { width: 440px; height: min(540px, 68vh); }
+}
