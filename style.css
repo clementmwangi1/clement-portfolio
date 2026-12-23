@@ -823,3 +823,7 @@ text-align: center;
 @media (max-width: 700px) {
     #themeToggle { position: absolute; top: 14px; right: 12px; font-size: 11px; padding: 6px 10px; }
 }
+
+/* CV builder in the flow */
+.hero-buttons { flex-wrap: wrap; }
+@media (min-width: 900px) { .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
